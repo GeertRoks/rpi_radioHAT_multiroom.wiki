@@ -1,0 +1,1 @@
+This page documents how some things work of 3rd party components
