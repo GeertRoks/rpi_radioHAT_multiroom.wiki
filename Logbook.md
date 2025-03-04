@@ -1,10 +1,9 @@
 This page documents how some things work of 3rd party components
 
 ## Snapcast API
-Send commands to the server at port `1780` and api path `/jsonrpc`
+Send commands to the server at port `1780` and api path `/jsonrpc`. A command consists of a json object that is send as an http POST request. The json object is structured like this: `{'id':<id>,'jsonrpc':'2.0','method':'<snapcast_method>'}. The response of a request has the same id as the request and serves only for indicating what the request is responed to.
 
-Commands can be found at https://github.com/badaix/snapcast/blob/develop/doc/json_rpc_api/control.md
-These commands only differ in the "method" of the request and are always send as a POST http request. Here are the possible requests per group
+The method is the main part of the command. It can be set to any of the supported methods. There are four groups of snapcast methods. Documentation of these methods can be found at https://github.com/badaix/snapcast/blob/develop/doc/json_rpc_api/control.md
 
 | Client            | Group            | Server               | Stream              |
 |-------------------|------------------|----------------------|---------------------|
