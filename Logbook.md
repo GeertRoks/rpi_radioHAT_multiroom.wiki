@@ -57,7 +57,10 @@ It might be possible to easily send TCP commands from python (source: [Stackover
 ```
 import socket
 
-clientsocket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-clientsocket.connect(('localhost', 8600))
-clientsocket.send('status\n')
+s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+s.connect(('localhost', 6600))
+s.send("status\n".encode())
+data = s.recv(1024)
+print(data.decode())
+s.close()
 ```
