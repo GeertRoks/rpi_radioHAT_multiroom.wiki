@@ -41,3 +41,23 @@ try:
 except Exception as e:
     print("Error with json")
 ```
+
+## MPD API
+The MPD API is not very clearly documented. [This page](https://mpd.readthedocs.io/en/latest/protocol.html) documents the available commands that the API supports, but does not show how to connect to the API. I suspect that MPD uses an TCP API and there is no REST API. There has been a lot of requests for Websocket and REST APIs, but [the maintainer does not seem interested in implementing such an API](https://github.com/MusicPlayerDaemon/MPD/issues/1808).
+
+From [this issue on the MPD github](https://github.com/MusicPlayerDaemon/MPD/issues/1511), it seems that you can wrap MPD with a tool like [websockify](https://github.com/novnc/websockify) to open its API using a a websocket on ws://<ip-of-mpd-server>/ws for unencrypted and `wss://<ip-of-mpd-server>/ws` for encrypted connections.
+
+There are also a lot of other other projects that create a bridge (which seem not the most actively maintained)
+python module: https://github.com/Mic92/python-mpd2
+JavaScript module: https://github.com/hbenl/mpc-js-core
+REST proxy: https://github.com/christianwicke/togglempc
+
+It might be possible to easily send TCP commands from python (source: [Stackoverflow](https://stackoverflow.com/questions/7749341/basic-python-client-socket-example)):
+
+```
+import socket
+
+clientsocket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+clientsocket.connect(('localhost', 8600))
+clientsocket.send('status\n')
+```
